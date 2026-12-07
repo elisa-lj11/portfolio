@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../assets/style/PageTemplate.css'; // Import the CSS file
 import { prefersSimpleView, setViewPreference, SPACE_VIEW } from '../utils/viewPreference';
+import { getAdjacentProjects } from '../data/projects';
+import LINKS from '../data/links';
 
 // Texture from galaxy model: https://skfb.ly/pr8Kx 
 import galaxyImageUrl from '../assets/images/galaxy.webp';
@@ -34,6 +36,14 @@ const PageTemplate = ({ refs, setRefs, children, generateRefsFromDOM }) => {
   };
 
   const homeLabel = returnToSimpleView ? 'Go back to projects' : 'Go back to space';
+
+  // Reaching the end of a case study should lead somewhere, not stop dead.
+  const { previous, next } = getAdjacentProjects(projectName);
+
+  const goToProject = (id) => {
+    navigate(`/${id}`);
+    window.scrollTo(0, 0); // Land at the top of the next case study, not mid-page
+  };
 
   // Function to search DOM for div elements and generate refs array
   const generateRefsFromDOMInternal = () => {
@@ -158,10 +168,49 @@ const PageTemplate = ({ refs, setRefs, children, generateRefsFromDOM }) => {
         <div className="content">
           {children} {/* This is where the specific page content will be rendered */}
         </div>
+        {/* Inside <main> because that is the scrolling element: out here the
+            footer would sit pinned to the viewport instead of at the end. */}
+        <footer className="page-footer">
+          {/* Previous/next stays aligned with the text column it follows on from */}
+          {previous && next && (
+            <div className="footer-nav-wrapper">
+              <nav className="footer-nav" aria-label="More projects">
+                <button
+                  className="footer-nav-link previous"
+                  onClick={() => goToProject(previous.id)}
+                >
+                  <span className="footer-nav-direction">&larr; Previous</span>
+                  <span className="footer-nav-title">{previous.shortTitle}</span>
+                </button>
+                <button
+                  className="footer-nav-link next"
+                  onClick={() => goToProject(next.id)}
+                >
+                  <span className="footer-nav-direction">Next &rarr;</span>
+                  <span className="footer-nav-title">{next.shortTitle}</span>
+                </button>
+              </nav>
+            </div>
+          )}
+          {/* Full-bleed black bar, so the links read as the end of the page
+              rather than as one more paragraph in the content column. */}
+          <div className="footer-bar">
+            <nav className="social-media-container" aria-label="Links">
+              {LINKS.map(({ id, label, href, icon, external }) => (
+                <a
+                  key={id}
+                  className="social-media"
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <img className="social-media" src={icon} alt="" decoding="async" />
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </footer>
       </main>
-      <footer>
-        {/* Add footer elements here if needed */}
-      </footer>
     </div>
   );
 };

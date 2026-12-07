@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageTemplate from '../components/PageTemplate';
+import PROJECTS from '../data/projects';
 
 import flowImageUrl from '../assets/images/accessible/flow.webp';
 import spaceshipImageUrl from '../assets/images/accessible/spaceship.webp';
@@ -22,18 +23,25 @@ const Accessible = () => {
     generateRefsFunction();  // Call the function that scans the DOM and sets the refs
   };
 
-  // Section data
-  const sectionData = [
-    { id: 'flow', title: '"flow": An Embodied, Healing Interactive Experience', imageUrl: flowImageUrl },
-    { id: 'spaceship', title: '"Scavenger\'s Gain": From Hotel Room to Spaceship Adventure', imageUrl: spaceshipImageUrl },
-    { id: 'strivr', title: 'Strivr: "Immersive Lobby" Upgrade', imageUrl: strivrImageUrl },
-    { id: 'mental-meter', title: '"Mental Meter": Cognitive Energy Awareness for Sustainable Work', imageUrl: mentalMeterImageUrl },
-    { id: 'orgasmr', title: '"orgASMR": A Head-Scratching Musical Interface', imageUrl: orgasmrImageUrl },
-    { id: 'local-hive', title: '"Local Hive": A Human-Centered AI Project', imageUrl: localHiveImageUrl },
-    { id: 'hifi', title: 'High Fidelity: Content Prototyping', imageUrl: hifiImageUrl },
-    { id: 'immersive-media', title: 'Immersive Media: An Exploration of 360° Video Experiences', imageUrl: immersiveMediaImageUrl },
-    //{ id: 'window', title: '"Window": An AR Clothes Shopping App', imageUrl: windowImageUrl },
-  ];
+  // Titles and ordering come from the shared project list; only the imagery is
+  // specific to this page. Adding a project there adds it here automatically.
+  const projectImages = {
+    'flow': flowImageUrl,
+    'spaceship': spaceshipImageUrl,
+    'strivr': strivrImageUrl,
+    'mental-meter': mentalMeterImageUrl,
+    'orgasmr': orgasmrImageUrl,
+    'local-hive': localHiveImageUrl,
+    'hifi': hifiImageUrl,
+    'immersive-media': immersiveMediaImageUrl,
+    //'window': windowImageUrl,
+  };
+
+  const sectionData = PROJECTS.map(({ id, title }) => ({
+    id,
+    title,
+    imageUrl: projectImages[id],
+  }));
 
   const handleNavigate = (id) => {
     navigate(`/${id}`);

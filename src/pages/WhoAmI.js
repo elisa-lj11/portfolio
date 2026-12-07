@@ -3,25 +3,10 @@
 import React, { useState } from 'react';
 import PageTemplate from '../components/PageTemplate';
 
-// Social media icons sourced from https://www.cleanpng.com/
-import linkedInIconUrl from '../assets/images/who-am-i/linkedin-logo.webp';
-import gitHubIconUrl from '../assets/images/who-am-i/github-logo.webp';
-import resumeIconUrl from '../assets/images/who-am-i/resume-icon.webp';
-import emailIconUrl from '../assets/images/who-am-i/email-icon.webp';
-import soundCloudIconUrl from '../assets/images/who-am-i/soundcloud-logo.webp';
-import spotifyIconUrl from '../assets/images/who-am-i/spotify-logo.webp';
-
 import spacedOutImageUrl from '../assets/images/who-am-i/spaced-out.webp';
 import spacePetsImageUrl from '../assets/images/who-am-i/space-pets.webp';
 import panamaFarmImageUrl from '../assets/images/who-am-i/panama-farm.webp';
 import spaceGradImageUrl from '../assets/images/who-am-i/space-grad.webp';
-
-const LINKEDIN_URL = 'https://www.linkedin.com/in/elisa-lupin/';
-const GITHUB_URL = 'https://github.com/elisa-lj11';
-const RESUME_URL = 'https://drive.google.com/file/d/1yRedX4BKhU3c8ZpC5FHdRXyVhrszH0rw/view?usp=sharing';
-const EMAIL_LINK = 'mailto:elisa.lupinj@gmail.com';
-const SOUNDCLOUD_URL = 'https://soundcloud.com/djbudgiebeats';
-const SPOTIFY_URL = 'https://open.spotify.com/user/5eakug67hyf80pi6igg30qmcg?si=0c3213f09cad4704';
 
 const FUTURAMA_QUOTE_VIDEO_EMBED_URL ='https://www.youtube.com/embed/VofkquwmT40?si=pWm2IUDGlIcW0Ilw&amp;start=34';
 const ZOOX_URL = 'https://zoox.com/';
@@ -74,36 +59,6 @@ const WhoAmI = () => {
         <p>
           Anyway, enough armchair philosophizing. Look below to see who I used to be.
         </p>
-      </div>
-      <hr className="solid"></hr>
-      <div className="section" id='Links'>
-        <h2>Links</h2>
-        <div className='social-media-container'>
-          <a className='social-media' target='_blank' rel='noopener noreferrer' href={LINKEDIN_URL}>
-            <img className='social-media' src={linkedInIconUrl} loading="lazy" decoding="async" />
-            LinkedIn
-          </a>
-          <a className='social-media' target='_blank' rel='noopener noreferrer' href={GITHUB_URL}>
-            <img className='social-media' src={gitHubIconUrl} loading="lazy" decoding="async" />
-            GitHub
-          </a>
-          <a className='social-media' target='_blank' rel='noopener noreferrer' href={RESUME_URL}>
-            <img className='social-media' src={resumeIconUrl} loading="lazy" decoding="async" />
-            Resume
-          </a>
-          <a className='social-media' href={EMAIL_LINK}>
-            <img className='social-media' src={emailIconUrl} loading="lazy" decoding="async" />
-            Email
-          </a>
-          <a className='social-media' target='_blank' rel='noopener noreferrer' href={SOUNDCLOUD_URL}>
-            <img className='social-media' src={soundCloudIconUrl} loading="lazy" decoding="async" />
-            SoundCloud
-          </a>
-          <a className='social-media' target='_blank' rel='noopener noreferrer' href={SPOTIFY_URL}>
-            <img className='social-media' src={spotifyIconUrl} loading="lazy" decoding="async" />
-            Spotify Playlists
-          </a>
-        </div>
       </div>
       <hr className="solid"></hr>
       <div className="section" id='values'>

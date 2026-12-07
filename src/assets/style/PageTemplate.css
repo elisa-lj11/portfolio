@@ -307,11 +307,88 @@ hr.solid {
   margin-bottom: 40px;
 }
 
-.footer {
-  padding: 20px;
-  background: #111;
-  color: #b0b0b0;
-  text-align: center;
+/* Footer: where a case study leads on to the next one instead of stopping.
+   Lives inside <main>, which is the scrolling element, so it sits at the end
+   of the content rather than pinned to the bottom of the viewport. */
+.page-footer {
+  /* Full width: the black bar below is meant to break out of the text column */
+  box-sizing: border-box;
+}
+
+/* Previous/next still lines up with the content column it follows on from */
+.footer-nav-wrapper {
+  padding: 0 20% 50px;
+  box-sizing: border-box;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  /* On .footer-nav rather than its wrapper, so the rule stays the width of the
+     text column instead of running the full width of the page. */
+  border-top: 1px solid #bbb;
+  padding-top: 30px;
+}
+
+.footer-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 0;
+  max-width: 48%;
+  background: none;
+  border: none;
+  padding: 10px;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.2s ease;
+}
+
+.footer-nav-link.previous {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.footer-nav-link.next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.footer-nav-link:hover {
+  background-color: #2d2d2d;
+}
+
+.footer-nav-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.footer-nav-direction {
+  font-size: 14px;
+  color: #db13bd;
+}
+
+.footer-nav-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* The links that used to live in a "Links" section on the Who Am I page. A
+   full-bleed black bar, so they read as the end of the page rather than as one
+   more paragraph in the column. The pink top edge mirrors the header's border. */
+.footer-bar {
+  background: black;
+  border-top: 2px solid #db13bd;
+  padding: 25px 8% 30px;
+  box-sizing: border-box;
+}
+
+.footer-bar .social-media-container {
+  padding: 0;
 }
 
 /* Media query for small screens */
@@ -332,6 +409,18 @@ hr.solid {
     padding-right: 5%; /* Padding around the content */
     padding-bottom: 80px;
     box-sizing: border-box; /* Include padding in height calculation */
+  }
+
+  /* Keep previous/next aligned with the narrower content column. The black bar
+     is deliberately full width, so it keeps its own padding. */
+  .footer-nav-wrapper {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .footer-bar {
+    padding-left: 5%;
+    padding-right: 5%;
   }
 
   .dropdown {
@@ -364,5 +453,21 @@ hr.solid {
   /* Hide scrollbar for webkit browsers */
   main::-webkit-scrollbar {
     display: none; /* Hide scrollbar */
+  }
+}
+/* Width-based, unlike the pointer query above: previous/next need to stack
+   whenever the column is narrow, regardless of what kind of pointer is in use. */
+@media (max-width: 700px) {
+  .footer-nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-nav-link,
+  .footer-nav-link.previous,
+  .footer-nav-link.next {
+    max-width: 100%;
+    text-align: left;
+    align-items: flex-start;
   }
 }

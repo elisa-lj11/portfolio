@@ -4,6 +4,38 @@ import * as THREE from 'three';
 // Bump map generated from https://robson.plus/white-noise-image-generator/
 import bumpMapImageUrl from '../assets/images/node-bump-map.png';
 
+import PROJECTS from '../data/projects';
+
+// The node data below deliberately keeps its own copy of each id and title,
+// because these entries also carry 3D placement data and their order decides
+// where each node sits in the galaxy. This check keeps that copy honest: it
+// runs only in development and is stripped from the production bundle.
+const warnIfProjectsDrifted = (orbitingNodeData) => {
+  const nodeIds = orbitingNodeData.map((node) => node.id);
+  const listIds = PROJECTS.map((project) => project.id);
+
+  if (nodeIds.join() !== listIds.join()) {
+    console.warn(
+      'OrbitingNodes and src/data/projects.js disagree.\n' +
+      `  galaxy: ${nodeIds.join(', ')}\n` +
+      `  list:   ${listIds.join(', ')}\n` +
+      'The simple view and the footer navigation follow the list.'
+    );
+    return;
+  }
+
+  PROJECTS.forEach((project, i) => {
+    const node = orbitingNodeData[i];
+    if (node.title !== project.title || node.titleMobile !== project.titleMobile) {
+      console.warn(
+        `OrbitingNodes and src/data/projects.js disagree on "${project.id}".\n` +
+        `  galaxy: ${node.title} / ${node.titleMobile}\n` +
+        `  list:   ${project.title} / ${project.titleMobile}`
+      );
+    }
+  });
+};
+
 class OrbitingNodes {
   constructor() {
     // Initialize start height above the galaxy center here to use in the array below
@@ -106,6 +138,8 @@ class OrbitingNodes {
       }
     ];
     
+    if (process.env.IS_DEVELOPMENT) warnIfProjectsDrifted(this.orbitingNodeData);
+
     this.orbitingNodes = []; // Only includes nodes with movement
     this.allNodes = [];
     this.startRadius = 0.0;
