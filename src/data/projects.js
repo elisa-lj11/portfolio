@@ -11,6 +11,12 @@
 
 const PROJECTS = [
   {
+    id: 'crow-crew',
+    title: '"Crow Crew": Co-Creating Community',
+    titleMobile: 'Cal: Crow Crew',
+    shortTitle: '"Crow Crew"',
+  },
+  {
     id: 'flow',
     title: '"flow": An Embodied, Healing Interactive Experience',
     titleMobile: 'Cal: flow',
@@ -27,12 +33,6 @@ const PROJECTS = [
     title: 'Strivr: "Immersive Lobby" Upgrade',
     titleMobile: 'Work: Strivr',
     shortTitle: 'Strivr',
-  },
-  {
-    id: 'mental-meter',
-    title: '"Mental Meter": Cognitive Energy Awareness for Sustainable Work',
-    titleMobile: 'Cal: Mental Meter',
-    shortTitle: '"Mental Meter"',
   },
   {
     id: 'orgasmr',

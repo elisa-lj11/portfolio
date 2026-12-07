@@ -44,6 +44,14 @@ class OrbitingNodes {
     // Array of node data
     this.orbitingNodeData = [
       {
+        id: 'crow-crew',
+        title: '"Crow Crew": Co-Creating Community',
+        titleMobile: 'Cal: Crow Crew',
+        nodeRadius: 0.4,
+        finalRadius: 3.5,
+        color: 0x8b0000,
+      },
+      {
         id: 'flow',
         title: '"flow": An Embodied, Healing Interactive Experience',
         titleMobile: 'Cal: flow',
@@ -66,14 +74,6 @@ class OrbitingNodes {
         nodeRadius: 0.3,
         finalRadius: 3.5,
         color: 0x2d3cdc,
-      },
-      {
-        id: 'mental-meter',
-        title: '"Mental Meter": Cognitive Energy Awareness for Sustainable Work',
-        titleMobile: 'Cal: Mental Meter',
-        nodeRadius: 0.3,
-        finalRadius: 3.5,
-        color: 0xa855f7,
       },
       {
         id: 'orgasmr',
@@ -108,6 +108,14 @@ class OrbitingNodes {
         color: 0x7ba177,
       },
       /*{
+        id: 'mental-meter',
+        title: '"Mental Meter": Cognitive Energy Awareness for Sustainable Work',
+        titleMobile: 'Cal: Mental Meter',
+        nodeRadius: 0.3,
+        finalRadius: 3.5,
+        color: 0xa855f7,
+      },
+      {
         id: 'window',
         title: '"Window": An AR Clothes Shopping App',
         titleMobile: 'Stanford: "Window"',

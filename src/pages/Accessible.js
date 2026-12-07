@@ -7,7 +7,7 @@ import PROJECTS from '../data/projects';
 import flowImageUrl from '../assets/images/accessible/flow.webp';
 import spaceshipImageUrl from '../assets/images/accessible/spaceship.webp';
 import strivrImageUrl from '../assets/images/accessible/strivr.webp';
-import mentalMeterImageUrl from '../assets/images/accessible/mental-meter.webp';
+//import mentalMeterImageUrl from '../assets/images/accessible/mental-meter.webp';
 import orgasmrImageUrl from '../assets/images/accessible/orgasmr.webp';
 import localHiveImageUrl from '../assets/images/accessible/local-hive.webp';
 import hifiImageUrl from '../assets/images/accessible/hifi.webp';
@@ -29,7 +29,7 @@ const Accessible = () => {
     'flow': flowImageUrl,
     'spaceship': spaceshipImageUrl,
     'strivr': strivrImageUrl,
-    'mental-meter': mentalMeterImageUrl,
+    //'mental-meter': mentalMeterImageUrl,
     'orgasmr': orgasmrImageUrl,
     'local-hive': localHiveImageUrl,
     'hifi': hifiImageUrl,
