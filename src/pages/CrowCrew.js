@@ -293,7 +293,7 @@ const CrowCrew = () => {
           To carry these lessons forward, I hand-drew <i>A Crow's Field Guide to Liminal Events</i>, set in 2056. A crow looks back on the first Nest, whose builders scattered and started nests of their own, and today's technologies appear evolved, each with what it gives and what it takes.
         </p>
         <Gallery
-          aspectRatio='1 / 1'
+          aspectRatio='auto'
           minWidth='260px'
           items={[
             { src: zineCoverImageUrl, alt: "Zine cover: a crow on a branch holding a twig, titled A Crow's Field Guide to Liminal Events (2056)", caption: 'The cover' },
