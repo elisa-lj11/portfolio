@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import PageTemplate from '../components/PageTemplate';
 import PROJECTS from '../data/projects';
 
+import crowCrewImageUrl from '../assets/images/crow-crew/nest-hero.webp';
 import flowImageUrl from '../assets/images/accessible/flow.webp';
 import spaceshipImageUrl from '../assets/images/accessible/spaceship.webp';
 import strivrImageUrl from '../assets/images/accessible/strivr.webp';
@@ -26,6 +27,7 @@ const Accessible = () => {
   // Titles and ordering come from the shared project list; only the imagery is
   // specific to this page. Adding a project there adds it here automatically.
   const projectImages = {
+    'crow-crew': crowCrewImageUrl,
     'flow': flowImageUrl,
     'spaceship': spaceshipImageUrl,
     'strivr': strivrImageUrl,
